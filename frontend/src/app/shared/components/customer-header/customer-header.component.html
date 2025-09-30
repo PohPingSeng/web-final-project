@@ -1,0 +1,29 @@
+    <header class="header">
+      <div class="logo">
+        <img src="assets/logo.png" alt="AMEEN Market Logo" class="header-logo">
+        <h1>AMEEN Market</h1>
+      </div>
+      <div class="header-right">
+        <div class="nav-buttons">
+          <a class="nav-button" [class.active]="isActive('/customer/dashboard')" [routerLink]="['/customer/dashboard']">
+            <i class="bi bi-grid"></i> <span>Products</span>
+          </a>
+          <a class="nav-button cart-button" [class.active]="isActive('/customer/cart')" [class.cart-bounce]="cartAnimation" [routerLink]="['/customer/cart']">
+            <i class="bi bi-cart"></i> <span>Cart</span>
+            <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+          </a>
+          <a class="nav-button" [class.active]="isActive('/customer/orders')" [routerLink]="['/customer/orders']">
+            <i class="bi bi-box-seam"></i> <span>Orders</span>
+          </a>
+            <a class="nav-button" [class.active]="isActive('/customer/wishlist')" [routerLink]="['/customer/wishlist']">
+            <i class="bi bi-heart"></i> <span>Wishlist</span>
+          </a>
+          <a class="nav-button" [class.active]="isActive('/customer/profile')" [routerLink]="['/customer/profile']">
+            <i class="bi bi-person"></i> <span>Profile</span>
+          </a>
+          <button type="button" class="nav-button" (click)="onLogout($event)">
+            <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>

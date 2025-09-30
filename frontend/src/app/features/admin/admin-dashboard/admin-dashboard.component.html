@@ -1,0 +1,66 @@
+<app-top-navbar></app-top-navbar>
+<div class="admin-content">
+  <!-- Alert Messages -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    <i class="bi bi-check-circle"></i> {{ successMessage }}
+  </div>
+  <div class="alert alert-danger" *ngIf="error">
+    <i class="bi bi-exclamation-triangle"></i> {{ error }}
+  </div>
+
+  <!-- Home Section -->
+  <div class="welcome-section">
+    <h1>Welcome to Admin Panel</h1>
+    <p>Use the navigation bar above to manage your store.</p>
+    
+    <div class="dashboard-cards">
+      <div class="card">
+        <div class="card-header">Products</div>
+        <div class="card-body">
+          <h2>{{ products.length }}</h2>
+          <p>Total Products</p>
+        </div>
+        <div class="card-footer">
+          <button mat-button color="primary" (click)="router.navigate(['/adminpage/products'])">
+            View All Products
+          </button>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">Categories</div>
+        <div class="card-body">
+          <h2>{{ categories.length }}</h2>
+          <p>Total Categories</p>
+        </div>
+        <div class="card-footer">
+          <button mat-button color="primary" (click)="router.navigate(['/adminpage/categories'])">
+            Manage Categories
+          </button>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">Orders</div>
+        <div class="card-body">
+          <h2>{{ orders.length }}</h2>
+          <p>Total Orders</p>
+        </div>
+        <div class="card-footer">
+          <button mat-button color="primary" (click)="router.navigate(['/adminpage/orders'])">
+            View All Orders
+          </button>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">Quick Actions</div>
+        <div class="card-body">
+          <button mat-raised-button color="primary" (click)="navigateToAddProduct()">
+            <mat-icon>add</mat-icon> Add New Product
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

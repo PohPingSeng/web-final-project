@@ -1,0 +1,47 @@
+ <div class="dialog-container">
+      <h2 mat-dialog-title>Reviews for {{ data.product.name }}</h2>
+      <mat-dialog-content>
+        <div class="overall-rating">
+          <div class="rating-summary">
+            <div class="average-rating">
+              <span class="rating-number">{{ averageRating.toFixed(1) }}</span>
+              <app-star-rating
+                [rating]="averageRating"
+                [showCount]="false">
+              </app-star-rating>
+              <span class="total-reviews">{{ data.reviews.length }} {{ data.reviews.length === 1 ? 'review' : 'reviews' }}</span>
+            </div>
+            <div class="rating-bars">
+              <div class="rating-bar-row" *ngFor="let stat of ratingStats">
+                <span class="rating-label">{{ stat.rating }}</span>
+                <div class="rating-bar-container">
+                  <div class="rating-bar" [style.width.%]="stat.percentage"></div>
+                </div>
+                <span class="rating-count">({{ stat.count }})</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="reviews-list">
+          <div *ngIf="data.reviews.length === 0" class="no-reviews">
+            No reviews yet. Be the first to review this product!
+          </div>
+          
+          <div *ngFor="let review of data.reviews" class="review-item">
+            <div class="review-header">
+              <div class="user-info">
+                <strong>{{ review.username }}</strong>
+                <span class="review-date">{{ review.createdAt | date:'mediumDate' }}</span>
+              </div>
+              <app-star-rating [rating]="review.rating"></app-star-rating>
+            </div>
+            <p class="review-comment" *ngIf="review.comment">{{ review.comment }}</p>
+          </div>
+        </div>
+      </mat-dialog-content>
+      <mat-dialog-actions align="end">
+        <button mat-button (click)="onClose()">Close</button>
+        <button mat-raised-button color="primary" (click)="onAddReview()">Add Review</button>
+      </mat-dialog-actions>
+    </div>

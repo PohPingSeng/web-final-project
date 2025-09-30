@@ -1,0 +1,24 @@
+  <div class="star-rating" [class.interactive]="!readonly">
+      <div class="stars">
+        <span 
+          *ngFor="let star of stars; let i = index" 
+          class="star"
+          [class.filled]="star"
+          [class.half]="isHalfStar(i)"
+          (click)="!readonly && onStarClick(i + 1)"
+          (mouseenter)="!readonly && onStarHover(i + 1)"
+          (mouseleave)="!readonly && onStarLeave()"
+        >
+          ★
+        </span>
+      </div>
+      <ng-container *ngIf="showCount && totalRatings !== undefined">
+        <span class="rating-count">
+          ({{ totalRatings }})
+        </span>
+        <span 
+          class="review-link"
+          (click)="onReviewClick($event)"
+        >review</span>
+      </ng-container>
+    </div>
